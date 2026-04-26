@@ -1,6 +1,6 @@
 """Executor module for AURA agent system."""
 
-from typing import Any, Dict, Optional, Callable, List, Set, Deque
+from typing import Any, Dict, Optional, Callable, List, Tuple
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from collections import defaultdict, deque
@@ -124,28 +124,34 @@ class SimpleExecutor(Executor):
         trace = ExecutionTrace()
         shared_context = context.copy()
 
-        # Check for cycles in the dependency graph
-        if self._has_cycles(plan):
+        validation_error = self._validate_plan(plan)
+        if validation_error:
             return ExecutionResult(
                 success=False,
                 result=plan,
                 trace=trace,
-                error="Plan contains cyclic dependencies and cannot be executed"
+                error=validation_error
             )
 
         # Execute steps in topological order with parallelization
         try:
             with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_workers) as executor:
-                self._execute_dag(plan, shared_context, trace, executor)
+                failed_steps = self._execute_dag(plan, shared_context, trace, executor)
 
             # Check if all steps completed successfully
             if not plan.is_complete():
-                failed_steps = [step for step in plan.steps if not step.completed]
+                incomplete_steps = [step for step in plan.steps if not step.completed]
+                blocked_steps = [step.step_id for step in incomplete_steps if step.step_id not in failed_steps]
+                error_parts = []
+                if failed_steps:
+                    error_parts.append(f"Failed steps: {sorted(failed_steps)}")
+                if blocked_steps:
+                    error_parts.append(f"Blocked steps: {blocked_steps}")
                 return ExecutionResult(
                     success=False,
                     result=plan,
                     trace=trace,
-                    error=f"Plan execution incomplete. Failed steps: {[s.step_id for s in failed_steps]}"
+                    error="Plan execution incomplete. " + "; ".join(error_parts)
                 )
 
             trace.final_context = shared_context
@@ -160,9 +166,8 @@ class SimpleExecutor(Executor):
                 error=f"Plan execution failed: {str(e)}"
             )
 
-    def _has_cycles(self, plan: Plan) -> bool:
-        """Check if the plan has cyclic dependencies."""
-        # Build adjacency list
+    def _build_dependency_graph(self, plan: Plan) -> Tuple[Dict[str, List[str]], Dict[str, int]]:
+        """Build adjacency list and in-degree map for the plan."""
         graph = defaultdict(list)
         in_degree = defaultdict(int)
 
@@ -172,6 +177,30 @@ class SimpleExecutor(Executor):
                 in_degree[step.step_id] += 1
             if step.step_id not in in_degree:
                 in_degree[step.step_id] = 0
+
+        return graph, in_degree
+
+    def _validate_plan(self, plan: Plan) -> Optional[str]:
+        """Validate dependency references and detect cycles."""
+        step_ids = {step.step_id for step in plan.steps}
+        missing_dependencies = sorted({
+            dep
+            for step in plan.steps
+            for dep in step.dependencies
+            if dep not in step_ids
+        })
+
+        if missing_dependencies:
+            return f"Plan contains unknown dependencies: {missing_dependencies}"
+
+        if self._has_cycles(plan):
+            return "Plan contains cyclic dependencies and cannot be executed"
+
+        return None
+
+    def _has_cycles(self, plan: Plan) -> bool:
+        """Check if the plan has cyclic dependencies."""
+        graph, in_degree = self._build_dependency_graph(plan)
 
         # Kahn's algorithm for cycle detection
         queue = deque([step_id for step_id in in_degree if in_degree[step_id] == 0])
@@ -189,23 +218,15 @@ class SimpleExecutor(Executor):
         return visited_count != len(plan.steps)
 
     def _execute_dag(self, plan: Plan, shared_context: Dict[str, Any],
-                    trace: ExecutionTrace, executor: concurrent.futures.ThreadPoolExecutor) -> None:
+                    trace: ExecutionTrace, executor: concurrent.futures.ThreadPoolExecutor) -> List[str]:
         """Execute the DAG using topological sort with parallel execution."""
-        # Build graph structures
-        graph = defaultdict(list)  # step_id -> list of dependent steps
-        in_degree = defaultdict(int)
+        graph, in_degree = self._build_dependency_graph(plan)
         step_map = {step.step_id: step for step in plan.steps}
-
-        for step in plan.steps:
-            for dep in step.dependencies:
-                graph[dep].append(step.step_id)
-                in_degree[step.step_id] += 1
-            if step.step_id not in in_degree:
-                in_degree[step.step_id] = 0
 
         # Queue for steps ready to execute
         ready_queue = deque([step_id for step_id in in_degree if in_degree[step_id] == 0])
         futures = {}  # step_id -> future
+        failed_steps = []
 
         while ready_queue or futures:
             # Submit all ready steps for parallel execution
@@ -215,41 +236,46 @@ class SimpleExecutor(Executor):
                 future = executor.submit(self._execute_step_thread_safe, step, shared_context.copy())
                 futures[step_id] = future
 
-            # Wait for at least one future to complete
-            if futures:
-                completed_futures = []
-                for step_id, future in futures.items():
-                    if future.done():
-                        completed_futures.append((step_id, future))
+            if not futures:
+                break
 
-                # Process completed futures
-                for step_id, future in completed_futures:
-                    del futures[step_id]
-                    step = step_map[step_id]
+            done, _ = concurrent.futures.wait(
+                futures.values(),
+                return_when=concurrent.futures.FIRST_COMPLETED
+            )
 
-                    try:
-                        result = future.result()
-                        trace.add_step(step, result, shared_context)
+            completed_futures = [
+                (step_id, future)
+                for step_id, future in list(futures.items())
+                if future in done
+            ]
 
-                        if result.success:
-                            # Update shared context thread-safely
-                            with self._lock:
-                                self._update_context(shared_context, step, result)
-                            plan.complete_step(step_id, result.result)
+            for step_id, future in completed_futures:
+                del futures[step_id]
+                step = step_map[step_id]
 
-                            # Add dependent steps to ready queue
-                            for dependent_id in graph[step_id]:
-                                in_degree[dependent_id] -= 1
-                                if in_degree[dependent_id] == 0:
-                                    ready_queue.append(dependent_id)
-                        else:
-                            # Step failed - don't add dependents
-                            pass
+                try:
+                    result = future.result()
+                except Exception as e:
+                    result = ExecutionResult(success=False, error=str(e))
 
-                    except Exception as e:
-                        # Handle execution exception
-                        error_result = ExecutionResult(success=False, error=str(e))
-                        trace.add_step(step, error_result, shared_context)
+                trace.add_step(step, result, shared_context)
+
+                if result.success:
+                    # Update shared context thread-safely
+                    with self._lock:
+                        self._update_context(shared_context, step, result)
+                    plan.complete_step(step_id, result.result)
+
+                    # Add dependent steps to ready queue
+                    for dependent_id in graph[step_id]:
+                        in_degree[dependent_id] -= 1
+                        if in_degree[dependent_id] == 0:
+                            ready_queue.append(dependent_id)
+                else:
+                    failed_steps.append(step_id)
+
+        return failed_steps
 
     def _execute_step_thread_safe(self, step: PlanStep, context: Dict[str, Any]) -> ExecutionResult:
         """Execute a step in a thread-safe manner."""
