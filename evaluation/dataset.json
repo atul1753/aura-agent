@@ -1,0 +1,138 @@
+[
+  {
+    "id": "query_001",
+    "query": "Calculate profit and loss from sales data",
+    "context": {
+      "revenues": [1000, 1500, 1200],
+      "costs": [700, 800, 600]
+    },
+    "expected_skills": ["calculate_pnl"],
+    "expected_success": true,
+    "description": "Simple PnL calculation with provided data"
+  },
+  {
+    "id": "query_002",
+    "query": "Analyze financial performance and generate a report",
+    "context": {
+      "revenues": [50000, 60000, 55000, 70000],
+      "costs": [35000, 40000, 38000, 45000],
+      "company": "TechCorp Inc.",
+      "period": "Q1 2024"
+    },
+    "expected_skills": ["calculate_pnl", "generate_report"],
+    "expected_success": true,
+    "description": "Multi-step financial analysis with PnL and reporting"
+  },
+  {
+    "id": "query_003",
+    "query": "Reconcile these transaction datasets",
+    "context": {
+      "source_data": [
+        {"id": "TXN001", "amount": 100.00},
+        {"id": "TXN002", "amount": 200.00},
+        {"id": "TXN003", "amount": 150.00}
+      ],
+      "target_data": [
+        {"id": "TXN001", "amount": 100.00},
+        {"id": "TXN002", "amount": 195.00},
+        {"id": "TXN004", "amount": 250.00}
+      ]
+    },
+    "expected_skills": ["reconcile_data"],
+    "expected_success": true,
+    "description": "Data reconciliation with discrepancies"
+  },
+  {
+    "id": "query_004",
+    "query": "Find information about agent architecture",
+    "context": {},
+    "expected_skills": ["retrieve_documents"],
+    "expected_success": true,
+    "description": "Document retrieval query (may succeed with mock data)"
+  },
+  {
+    "id": "query_005",
+    "query": "Create a financial summary report",
+    "context": {
+      "data": {
+        "company": "FinanceCorp",
+        "quarter": "Q2",
+        "revenue": 1000000,
+        "expenses": 750000,
+        "net_profit": 250000
+      },
+      "format": "text"
+    },
+    "expected_skills": ["generate_report"],
+    "expected_success": true,
+    "description": "Report generation with structured data"
+  },
+  {
+    "id": "query_006",
+    "query": "Compare these two datasets for differences",
+    "context": {
+      "source_data": [
+        {"id": "A001", "value": 100},
+        {"id": "A002", "value": 200}
+      ],
+      "target_data": [
+        {"id": "A001", "value": 100},
+        {"id": "A003", "value": 300}
+      ]
+    },
+    "expected_skills": ["reconcile_data"],
+    "expected_success": true,
+    "description": "Data comparison using reconciliation skill"
+  },
+  {
+    "id": "query_007",
+    "query": "Calculate PnL and then generate a summary",
+    "context": {
+      "revenues": [10000, 15000, 12000],
+      "costs": [8000, 9000, 7000]
+    },
+    "expected_skills": ["calculate_pnl", "generate_report"],
+    "expected_success": true,
+    "description": "Sequential operations: PnL then reporting"
+  },
+  {
+    "id": "query_008",
+    "query": "What is the profit margin?",
+    "context": {
+      "revenues": [50000],
+      "costs": [35000]
+    },
+    "expected_skills": ["calculate_pnl"],
+    "expected_success": true,
+    "description": "Profit calculation query"
+  },
+  {
+    "id": "query_009",
+    "query": "Generate a report on transaction reconciliation",
+    "context": {
+      "source_data": [
+        {"id": "T1", "amount": 1000},
+        {"id": "T2", "amount": 2000}
+      ],
+      "target_data": [
+        {"id": "T1", "amount": 1000},
+        {"id": "T2", "amount": 2000}
+      ],
+      "report_type": "reconciliation"
+    },
+    "expected_skills": ["reconcile_data", "generate_report"],
+    "expected_success": true,
+    "description": "Reconciliation followed by report generation"
+  },
+  {
+    "id": "query_010",
+    "query": "Search for documentation on financial analysis",
+    "context": {
+      "query": "financial analysis methods",
+      "limit": 3
+    },
+    "expected_skills": ["retrieve_documents"],
+    "expected_success": true,
+    "description": "Document search query (may succeed with mock data)"
+  }
+]

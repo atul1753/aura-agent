@@ -1,0 +1,99 @@
+{
+  "metadata": {
+    "dataset_path": "evaluation/dataset.json",
+    "planner_type": "llm",
+    "evaluation_timestamp": 1777204057.5311842
+  },
+  "results": [
+    {
+      "query_id": "query_001",
+      "query": "Calculate profit and loss from sales data",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "calculate_pnl"
+      ],
+      "actual_skills": [
+        "calculate_pnl"
+      ],
+      "execution_time": 4.38690185546875e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss from financial data",
+          "parameters": {
+            "revenues": [
+              1000,
+              1500,
+              1200
+            ],
+            "costs": [
+              700,
+              800,
+              600
+            ],
+            "currency": "USD"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_002",
+      "query": "Analyze financial performance and generate a report",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "generate_report",
+        "calculate_pnl"
+      ],
+      "execution_time": 3.600120544433594e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss from financial data",
+          "parameters": {
+            "revenues": [
+              50000,
+              60000,
+              55000,
+              70000
+            ],
+            "costs": [
+              35000,
+              40000,
+              38000,
+              45000
+            ],
+            "currency": "USD"
+          }
+        },
+        {
+          "action": "generate_report",
+          "description": "Generate a comprehensive report based on analysis",
+          "parameters": {
+            "data": {
+              "revenues": [
+                50000,
+                60000,
+                55000,
+                70000
+              ],
+              "costs": [
+                35000,
+                40000,
+                38000,
+                45000
+              ],
+              "company": "TechCorp Inc.",
+              "period": "Q1 2024",
+              "route": 

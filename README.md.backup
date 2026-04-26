@@ -1,0 +1,213 @@
+# AURA - Adaptive Unified Reasoning Agent
+
+Adaptive Unified Reasoning Agent (AURA): A dynamic LLM-driven system for skill orchestration, tool integration, and document-grounded reasoning.
+
+## Architecture
+
+AURA is built with a modular architecture consisting of:
+
+### Core Modules
+- **Agent**: Main orchestration component
+- **Planner**: Creates execution plans for goals
+  - **SimplePlanner**: Single-step execution for direct actions
+  - **LLMPlanner**: Multi-step reasoning and planning using mock LLM logic
+- **Router**: Routes tasks to appropriate handlers
+- **Executor**: Executes planned steps with shared context and tracing
+- **Memory**: Stores and retrieves information
+
+### Skills System
+- Extensible skill framework with base classes
+- Parameter validation and execution results
+- Easy to implement custom skills
+- **Built-in Skills**:
+  - **PnL Calculation**: Financial profit/loss analysis
+  - **Reconciliation**: Data comparison and discrepancy detection
+  - **Report Generation**: Multi-format report creation (text, JSON, HTML)
+  - **Document Retrieval**: MCP-simulated document search and retrieval
+
+### Tools Layer
+- **API Tools**: REST API integration
+- **Document Tools**: Document storage and retrieval
+
+### Executor Features
+- **Step-by-Step Execution**: Sequential plan execution with error handling
+- **Shared Context**: Maintains context across steps for complex workflows
+- **Execution Tracing**: Complete execution history with context snapshots
+- **Graceful Error Handling**: Clear messages for missing skills and execution failures
+
+### LLM Integration
+- Abstract LLM interface for easy integration
+- Mock implementation for testing
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Examples
+
+### Financial Analysis Example
+
+Run a focused financial analysis example that demonstrates planning, execution tracing, and results:
+
+```bash
+python examples/financial_analysis_example.py "Analyze financial performance and generate a report"
+```
+
+This example:
+- Takes a natural language query as input
+- Uses sample financial data (revenues, costs, transactions)
+- Shows the generated execution plan with reasoning
+- Displays step-by-step execution trace
+- Prints final results summary
+- Runs completely locally without external APIs
+
+### Basic Example
+
+Run the comprehensive example with all AURA features:
+
+```bash
+python examples/basic_example.py
+```
+
+## Evaluation Framework
+
+AURA includes a comprehensive evaluation framework to measure system performance:
+
+### Running Evaluation
+
+```bash
+# Run evaluation with default settings (LLMPlanner)
+python evaluation/evaluate.py
+
+# Use SimplePlanner instead
+python evaluation/evaluate.py --planner simple
+
+# Save results to custom file
+python evaluation/evaluate.py --output my_results.json
+
+# Use custom dataset
+python evaluation/evaluate.py --dataset my_dataset.json
+```
+
+### Evaluation Metrics
+
+The framework measures:
+- **Success Rate**: Percentage of queries that execute successfully
+- **Skill Accuracy**: How well the planner selects appropriate skills (Jaccard similarity)
+- **Execution Time**: Average time per query
+- **Skill-wise Performance**: Accuracy breakdown by individual skills
+
+### Dataset Format
+
+Evaluation datasets are JSON files with queries and expected outcomes:
+
+```json
+{
+  "id": "query_001",
+  "query": "Calculate profit and loss from sales data",
+  "context": {"revenues": [1000, 1500], "costs": [700, 800]},
+  "expected_skills": ["calculate_pnl"],
+  "expected_success": true,
+  "description": "Simple PnL calculation"
+}
+```
+
+## Usage
+
+```python
+from aura import Agent
+
+# Create agent
+agent = Agent()
+
+```python
+from aura import Agent
+from aura.core import LLMPlanner
+
+# Create agent with advanced planner
+planner = LLMPlanner()
+agent = Agent(planner=planner)
+
+# Process complex multi-step tasks
+result = agent.process_task("Analyze financial performance and generate a report", {
+    "revenues": [1000, 1500, 800],
+    "costs": [700, 600, 500]
+})
+print(result)
+```
+
+## Planners
+
+AURA supports different planning strategies:
+
+### SimplePlanner
+- Creates single-step plans for direct action execution
+- Best for simple, straightforward tasks
+- Fast execution with minimal overhead
+
+### LLMPlanner
+- Uses mock LLM logic for multi-step reasoning
+- Analyzes task requirements and available skills
+- Creates complex execution plans with reasoning
+- Ideal for complex, multi-step workflows
+
+## Development
+
+The project follows clean architecture principles with:
+- Type hints throughout
+- Comprehensive docstrings
+- Abstract base classes for extensibility
+- Separation of concerns
+
+## Project Structure
+
+```
+aura-agent/
+├── README.md
+├── requirements.txt
+├── aura/
+│   ├── __init__.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── agent.py
+│   │   ├── planner.py
+│   │   ├── router.py
+│   │   ├── executor.py
+│   │   └── memory.py
+│   ├── skills/
+│   │   ├── __init__.py
+│   │   ├── base/
+│   │   │   ├── __init__.py
+│   │   │   └── base_skill.py
+│   │   ├── pnl_calculation/
+│   │   │   ├── __init__.py
+│   │   │   ├── pnl_skill.py
+│   │   │   └── SKILL.md
+│   │   ├── reconciliation/
+│   │   │   ├── __init__.py
+│   │   │   ├── reconciliation_skill.py
+│   │   │   └── SKILL.md
+│   │   ├── report_generation/
+│   │   │   ├── __init__.py
+│   │   │   ├── report_skill.py
+│   │   │   └── SKILL.md
+│   │   └── document_retrieval/
+│   │       ├── __init__.py
+│   │       ├── document_retrieval_skill.py
+│   │       └── SKILL.md
+│   ├── tools/
+│   │   ├── __init__.py
+│   │   ├── api_tools.py
+│   │   └── document_tools.py
+│   ├── llm/
+│   │   ├── __init__.py
+│   │   └── llm_interface.py
+│   └── utils/
+│       ├── __init__.py
+│       ├── config.py
+│       └── logger.py
+├── evaluation/
+└── examples/
+```

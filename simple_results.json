@@ -1,0 +1,381 @@
+{
+  "metadata": {
+    "dataset_path": "evaluation/dataset.json",
+    "planner_type": "simple",
+    "evaluation_timestamp": 1777204080.2136168
+  },
+  "results": [
+    {
+      "query_id": "query_001",
+      "query": "Calculate profit and loss from sales data",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "calculate_pnl"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 4.291534423828125e-05,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Calculate profit and loss from sales data",
+          "parameters": {
+            "revenues": [
+              1000,
+              1500,
+              1200
+            ],
+            "costs": [
+              700,
+              800,
+              600
+            ],
+            "route": "<aura.core.router.Route object at 0x1095c1c10>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_002",
+      "query": "Analyze financial performance and generate a report",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 1.4066696166992188e-05,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Analyze financial performance and generate a report",
+          "parameters": {
+            "revenues": [
+              50000,
+              60000,
+              55000,
+              70000
+            ],
+            "costs": [
+              35000,
+              40000,
+              38000,
+              45000
+            ],
+            "company": "TechCorp Inc.",
+            "period": "Q1 2024",
+            "route": "<aura.core.router.Route object at 0x1095c1df0>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_003",
+      "query": "Reconcile these transaction datasets",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "reconcile_data"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 1.1205673217773438e-05,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Reconcile these transaction datasets",
+          "parameters": {
+            "source_data": [
+              {
+                "id": "TXN001",
+                "amount": 100.0
+              },
+              {
+                "id": "TXN002",
+                "amount": 200.0
+              },
+              {
+                "id": "TXN003",
+                "amount": 150.0
+              }
+            ],
+            "target_data": [
+              {
+                "id": "TXN001",
+                "amount": 100.0
+              },
+              {
+                "id": "TXN002",
+                "amount": 195.0
+              },
+              {
+                "id": "TXN004",
+                "amount": 250.0
+              }
+            ],
+            "route": "<aura.core.router.Route object at 0x1095c1fa0>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_004",
+      "query": "Find information about agent architecture",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "retrieve_documents"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 1.0013580322265625e-05,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Find information about agent architecture",
+          "parameters": {
+            "route": "<aura.core.router.Route object at 0x1095d30d0>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_005",
+      "query": "Create a financial summary report",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "generate_report"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 8.821487426757812e-06,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Create a financial summary report",
+          "parameters": {
+            "data": {
+              "company": "FinanceCorp",
+              "quarter": "Q2",
+              "revenue": 1000000,
+              "expenses": 750000,
+              "net_profit": 250000
+            },
+            "format": "text",
+            "route": "<aura.core.router.Route object at 0x1095d3340>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_006",
+      "query": "Compare these two datasets for differences",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "reconcile_data"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 1.1920928955078125e-05,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Compare these two datasets for differences",
+          "parameters": {
+            "source_data": [
+              {
+                "id": "A001",
+                "value": 100
+              },
+              {
+                "id": "A002",
+                "value": 200
+              }
+            ],
+            "target_data": [
+              {
+                "id": "A001",
+                "value": 100
+              },
+              {
+                "id": "A003",
+                "value": 300
+              }
+            ],
+            "route": "<aura.core.router.Route object at 0x1095d34f0>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_007",
+      "query": "Calculate PnL and then generate a summary",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 9.059906005859375e-06,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Calculate PnL and then generate a summary",
+          "parameters": {
+            "revenues": [
+              10000,
+              15000,
+              12000
+            ],
+            "costs": [
+              8000,
+              9000,
+              7000
+            ],
+            "route": "<aura.core.router.Route object at 0x1095d36a0>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_008",
+      "query": "What is the profit margin?",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "calculate_pnl"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 7.867813110351562e-06,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: What is the profit margin?",
+          "parameters": {
+            "revenues": [
+              50000
+            ],
+            "costs": [
+              35000
+            ],
+            "route": "<aura.core.router.Route object at 0x1095d3850>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_009",
+      "query": "Generate a report on transaction reconciliation",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "reconcile_data",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 9.059906005859375e-06,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Generate a report on transaction reconciliation",
+          "parameters": {
+            "source_data": [
+              {
+                "id": "T1",
+                "amount": 1000
+              },
+              {
+                "id": "T2",
+                "amount": 2000
+              }
+            ],
+            "target_data": [
+              {
+                "id": "T1",
+                "amount": 1000
+              },
+              {
+                "id": "T2",
+                "amount": 2000
+              }
+            ],
+            "report_type": "reconciliation",
+            "route": "<aura.core.router.Route object at 0x1095d3a00>"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_010",
+      "query": "Search for documentation on financial analysis",
+      "expected_success": true,
+      "actual_success": false,
+      "expected_skills": [
+        "retrieve_documents"
+      ],
+      "actual_skills": [
+        "execute_goal"
+      ],
+      "execution_time": 9.059906005859375e-06,
+      "skill_accuracy": 0.0,
+      "success_match": false,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "execute_goal",
+          "description": "Execute the goal: Search for documentation on financial analysis",
+          "parameters": {
+            "query": "financial analysis methods",
+            "limit": 3,
+            "route": "<aura.core.router.Route object at 0x1095d3bb0>"
+          }
+        }
+      ]
+    }
+  ]
+}

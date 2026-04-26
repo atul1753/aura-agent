@@ -1,0 +1,469 @@
+{
+  "metadata": {
+    "dataset_path": "evaluation/dataset.json",
+    "planner_type": "llm",
+    "evaluation_timestamp": 1777204146.762651
+  },
+  "results": [
+    {
+      "query_id": "query_001",
+      "query": "Calculate profit and loss from sales data",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "calculate_pnl"
+      ],
+      "actual_skills": [
+        "calculate_pnl"
+      ],
+      "execution_time": 0.00013494491577148438,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss from financial data",
+          "parameters": {
+            "revenues": [
+              1000,
+              1500,
+              1200
+            ],
+            "costs": [
+              700,
+              800,
+              600
+            ],
+            "currency": "USD"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_002",
+      "query": "Analyze financial performance and generate a report",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "execution_time": 4.696846008300781e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss from financial data",
+          "parameters": {
+            "revenues": [
+              50000,
+              60000,
+              55000,
+              70000
+            ],
+            "costs": [
+              35000,
+              40000,
+              38000,
+              45000
+            ],
+            "currency": "USD"
+          }
+        },
+        {
+          "action": "generate_report",
+          "description": "Generate a comprehensive report based on analysis",
+          "parameters": {
+            "data": {
+              "revenues": [
+                50000,
+                60000,
+                55000,
+                70000
+              ],
+              "costs": [
+                35000,
+                40000,
+                38000,
+                45000
+              ],
+              "company": "TechCorp Inc.",
+              "period": "Q1 2024",
+              "route": "<aura.core.router.Route object at 0x105660df0>",
+              "analysis_results": "Results from previous analysis steps"
+            },
+            "report_type": "summary",
+            "format": "text",
+            "title": "Report for: Analyze financial performance and generate a report"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_003",
+      "query": "Reconcile these transaction datasets",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "reconcile_data"
+      ],
+      "actual_skills": [
+        "reconcile_data"
+      ],
+      "execution_time": 2.4080276489257812e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "reconcile_data",
+          "description": "Compare datasets to identify matches and discrepancies",
+          "parameters": {
+            "source_data": [
+              {
+                "id": "TXN001",
+                "amount": 100.0
+              },
+              {
+                "id": "TXN002",
+                "amount": 200.0
+              },
+              {
+                "id": "TXN003",
+                "amount": 150.0
+              }
+            ],
+            "target_data": [
+              {
+                "id": "TXN001",
+                "amount": 100.0
+              },
+              {
+                "id": "TXN002",
+                "amount": 195.0
+              },
+              {
+                "id": "TXN004",
+                "amount": 250.0
+              }
+            ],
+            "key_field": "id"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_004",
+      "query": "Find information about agent architecture",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "retrieve_documents"
+      ],
+      "actual_skills": [
+        "retrieve_documents"
+      ],
+      "execution_time": 2.7894973754882812e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "retrieve_documents",
+          "description": "Search for relevant documents to provide context",
+          "parameters": {
+            "query": "find information about agent architecture",
+            "limit": 3
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_005",
+      "query": "Create a financial summary report",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "generate_report"
+      ],
+      "actual_skills": [
+        "retrieve_documents",
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "execution_time": 3.600120544433594e-05,
+      "skill_accuracy": 0.3333333333333333,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "retrieve_documents",
+          "description": "Gather financial data for analysis",
+          "parameters": {
+            "query": "financial data analysis",
+            "limit": 2
+          }
+        },
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss after data retrieval",
+          "parameters": {
+            "revenues": [],
+            "costs": []
+          }
+        },
+        {
+          "action": "generate_report",
+          "description": "Generate a comprehensive report based on analysis",
+          "parameters": {
+            "data": {
+              "data": {
+                "company": "FinanceCorp",
+                "quarter": "Q2",
+                "revenue": 1000000,
+                "expenses": 750000,
+                "net_profit": 250000
+              },
+              "format": "text",
+              "route": "<aura.core.router.Route object at 0x1056741c0>",
+              "analysis_results": "Results from previous analysis steps"
+            },
+            "report_type": "summary",
+            "format": "text",
+            "title": "Report for: Create a financial summary report"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_006",
+      "query": "Compare these two datasets for differences",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "reconcile_data"
+      ],
+      "actual_skills": [
+        "reconcile_data"
+      ],
+      "execution_time": 1.7881393432617188e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "reconcile_data",
+          "description": "Compare datasets to identify matches and discrepancies",
+          "parameters": {
+            "source_data": [
+              {
+                "id": "A001",
+                "value": 100
+              },
+              {
+                "id": "A002",
+                "value": 200
+              }
+            ],
+            "target_data": [
+              {
+                "id": "A001",
+                "value": 100
+              },
+              {
+                "id": "A003",
+                "value": 300
+              }
+            ],
+            "key_field": "id"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_007",
+      "query": "Calculate PnL and then generate a summary",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "calculate_pnl",
+        "generate_report"
+      ],
+      "execution_time": 2.288818359375e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss from financial data",
+          "parameters": {
+            "revenues": [
+              10000,
+              15000,
+              12000
+            ],
+            "costs": [
+              8000,
+              9000,
+              7000
+            ],
+            "currency": "USD"
+          }
+        },
+        {
+          "action": "generate_report",
+          "description": "Generate a comprehensive report based on analysis",
+          "parameters": {
+            "data": {
+              "revenues": [
+                10000,
+                15000,
+                12000
+              ],
+              "costs": [
+                8000,
+                9000,
+                7000
+              ],
+              "route": "<aura.core.router.Route object at 0x105674310>",
+              "analysis_results": "Results from previous analysis steps"
+            },
+            "report_type": "summary",
+            "format": "text",
+            "title": "Report for: Calculate PnL and then generate a summary"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_008",
+      "query": "What is the profit margin?",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "calculate_pnl"
+      ],
+      "actual_skills": [
+        "calculate_pnl"
+      ],
+      "execution_time": 1.2636184692382812e-05,
+      "skill_accuracy": 1.0,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss from financial data",
+          "parameters": {
+            "revenues": [
+              50000
+            ],
+            "costs": [
+              35000
+            ],
+            "currency": "USD"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_009",
+      "query": "Generate a report on transaction reconciliation",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "reconcile_data",
+        "generate_report"
+      ],
+      "actual_skills": [
+        "generate_report"
+      ],
+      "execution_time": 1.6927719116210938e-05,
+      "skill_accuracy": 0.5,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "generate_report",
+          "description": "Generate a comprehensive report based on analysis",
+          "parameters": {
+            "data": {
+              "source_data": [
+                {
+                  "id": "T1",
+                  "amount": 1000
+                },
+                {
+                  "id": "T2",
+                  "amount": 2000
+                }
+              ],
+              "target_data": [
+                {
+                  "id": "T1",
+                  "amount": 1000
+                },
+                {
+                  "id": "T2",
+                  "amount": 2000
+                }
+              ],
+              "report_type": "reconciliation",
+              "route": "<aura.core.router.Route object at 0x105674520>"
+            },
+            "report_type": "summary",
+            "format": "text",
+            "title": "Report for: Generate a report on transaction reconciliation"
+          }
+        }
+      ]
+    },
+    {
+      "query_id": "query_010",
+      "query": "Search for documentation on financial analysis",
+      "expected_success": true,
+      "actual_success": true,
+      "expected_skills": [
+        "retrieve_documents"
+      ],
+      "actual_skills": [
+        "retrieve_documents",
+        "calculate_pnl"
+      ],
+      "execution_time": 2.384185791015625e-05,
+      "skill_accuracy": 0.5,
+      "success_match": true,
+      "error": null,
+      "plan_steps": [
+        {
+          "action": "retrieve_documents",
+          "description": "Gather financial data for analysis",
+          "parameters": {
+            "query": "financial data analysis",
+            "limit": 2
+          }
+        },
+        {
+          "action": "calculate_pnl",
+          "description": "Calculate profit and loss after data retrieval",
+          "parameters": {
+            "revenues": [],
+            "costs": []
+          }
+        }
+      ]
+    }
+  ]
+}
